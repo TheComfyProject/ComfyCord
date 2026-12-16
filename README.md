@@ -1,27 +1,27 @@
 <div align="center">
 
-# PeerCord
+# ComfyCord
 
 **English** · [日本語](README.ja.md)
 
 **Peer-to-peer group chat in a single HTML file.**
 
 Create a room, share a 6-character code, and chat: text channels,
-voice lounge, reactions, and file sharing. No account, no chat server.
+voice lounge, reactions, and file sharing. No account, and no chat server of its own (connection setup uses the public PeerJS signaling service; see How It Works and Privacy).
 
-[![Version](https://img.shields.io/badge/version-v1.7-blue)](https://github.com/TheComfyProject/PeerCord/releases/tag/v1.7)
+[![Version](https://img.shields.io/badge/version-v1.7-blue)](https://github.com/TheComfyProject/ComfyCord/releases/tag/v1.7)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/PeerCord/)
+[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/ComfyCord/)
 
-### [TRY IT ONLINE](https://thecomfyproject.github.io/PeerCord/) &nbsp;·&nbsp; [DOWNLOAD THE RELEASE](https://github.com/TheComfyProject/PeerCord/releases/latest)
+### [TRY IT ONLINE](https://thecomfyproject.github.io/ComfyCord/) &nbsp;·&nbsp; [DOWNLOAD THE RELEASE](https://github.com/TheComfyProject/ComfyCord/releases/latest)
 
-![PeerCord](docs/screenshots/peercord.png)
+![ComfyCord](docs/screenshots/comfycord.png)
 
 </div>
 
 ## Highlights
 
-- **Single file**: the whole app is one self-contained HTML file with all dependencies embedded
+- **Single file**: the whole app is one self-contained HTML file with all libraries embedded (connecting to peers still needs the internet and the public PeerJS signaling service)
 - **Room codes**: create a room and share a short 6-character code or invite link, with an optional password
 - **Text channels**: multiple channels (Japanese names supported) with topics, replies, editing, deleting, per-channel typing indicators, unread and mention badges, and Markdown-style formatting
 - **Reactions**: searchable emoji picker, your own reactions highlighted, and a list of who reacted
@@ -44,15 +44,15 @@ voice lounge, reactions, and file sharing. No account, no chat server.
 
 ### Option 1: Use it online
 
-Open the [live demo](https://thecomfyproject.github.io/PeerCord/), create a server, and share the room code or invite link (and password, if you set one) with people you trust.
+Open the [live demo](https://thecomfyproject.github.io/ComfyCord/), create a server, and share the room code or invite link (and password, if you set one) with people you trust.
 
 ### Option 2: Download and run locally
 
-Download `PeerCord.html` from the [latest release](https://github.com/TheComfyProject/PeerCord/releases/latest) and open it in a modern browser. An internet connection is still required to connect to other participants.
+Download `ComfyCord.html` from the [latest release](https://github.com/TheComfyProject/ComfyCord/releases/latest) and open it in a modern browser. An internet connection is still required to connect to other participants.
 
 ## How It Works and Privacy
 
-PeerCord uses WebRTC via PeerJS. Connection setup goes through the public PeerJS signaling service; messages themselves travel peer-to-peer and are relayed through the room host, so **the host can see all messages in the room**: this is not end-to-end encrypted. WebRTC connections reveal your IP address to other participants. If the host leaves, the room ends.
+ComfyCord uses WebRTC via PeerJS. Connection setup goes through the public PeerJS signaling service; messages themselves travel peer-to-peer and are relayed through the room host, so **the host can see all messages in the room**: this is not end-to-end encrypted. WebRTC connections reveal your IP address to other participants. If the host leaves, the room ends.
 
 Room passwords are never sent in plain text: joining uses a challenge-response check. Hosts and guests hold persistent signing keys, and a saved room's host fingerprint is checked on later visits, so a different host using the same room code is detected. The first visit to a room still requires trusting the code and link you were given.
 
@@ -70,6 +70,7 @@ On startup, the app checks `version.json` in this repository. If a newer version
 - Display names are not unique; anyone can use the same name
 - A weak room password can still be guessed offline from a captured challenge; use a strong one for private rooms
 - Attachments are small (up to 4 files, 512 KB each) and there is no video or screen sharing
+- Real two-device use has not been verified end-to-end by the author; connection success depends on both networks and the public PeerJS signaling service
 
 ## License
 
@@ -77,4 +78,4 @@ MIT: see [LICENSE](LICENSE). Bundled third-party libraries are listed in [THIRD-
 
 ## Disclaimer
 
-PeerCord is an independent project and is not affiliated with Discord Inc.
+ComfyCord is an independent project and is not affiliated with Discord Inc.

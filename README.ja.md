@@ -1,27 +1,27 @@
 <div align="center">
 
-# PeerCord
+# ComfyCord
 
 [English](README.md) · **日本語**
 
 **P2Pグループチャットを、1つのHTMLファイルに。**
 
 部屋を作り、6文字のコードを共有してチャット。テキストチャンネル、
-ボイスラウンジ、リアクション、ファイル共有。アカウント不要、チャットサーバー不要。
+ボイスラウンジ、リアクション、ファイル共有。アカウント不要で、専用のチャットサーバーもありません（接続のセットアップには公開PeerJSシグナリングサービスを使います。「仕組みとプライバシー」をご覧ください）。
 
-[![Version](https://img.shields.io/badge/version-v1.7-blue)](https://github.com/TheComfyProject/PeerCord/releases/tag/v1.7)
+[![Version](https://img.shields.io/badge/version-v1.7-blue)](https://github.com/TheComfyProject/ComfyCord/releases/tag/v1.7)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/PeerCord/)
+[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/ComfyCord/)
 
-### [オンラインで試す](https://thecomfyproject.github.io/PeerCord/) &nbsp;·&nbsp; [リリースをダウンロード](https://github.com/TheComfyProject/PeerCord/releases/latest)
+### [オンラインで試す](https://thecomfyproject.github.io/ComfyCord/) &nbsp;·&nbsp; [リリースをダウンロード](https://github.com/TheComfyProject/ComfyCord/releases/latest)
 
-![PeerCord](docs/screenshots/peercord.png)
+![ComfyCord](docs/screenshots/comfycord.png)
 
 </div>
 
 ## 特徴
 
-- **単一ファイル**: アプリ全体が、依存関係をすべて内蔵した自己完結HTMLファイル1つです
+- **単一ファイル**: アプリ全体が、ライブラリをすべて内蔵した自己完結HTMLファイル1つです（他の参加者との接続にはインターネットと公開PeerJSシグナリングサービスが必要です）
 - **部屋コード**: 部屋を作り、短い6文字のコードか招待リンクを共有。パスワードは任意です
 - **テキストチャンネル**: 複数のチャンネル（日本語名対応）にトピック、返信、編集、削除、チャンネルごとの入力中表示、未読とメンションのバッジ、Markdown風の書式
 - **リアクション**: 検索できる絵文字ピッカー、自分のリアクションのハイライト、誰がリアクションしたかの一覧
@@ -44,15 +44,15 @@
 
 ### 方法1: オンラインで使う
 
-[ライブデモ](https://thecomfyproject.github.io/PeerCord/)を開き、サーバーを作成して、部屋コードか招待リンク（パスワードを設定した場合はそれも）を信頼できる人に共有してください。
+[ライブデモ](https://thecomfyproject.github.io/ComfyCord/)を開き、サーバーを作成して、部屋コードか招待リンク（パスワードを設定した場合はそれも）を信頼できる人に共有してください。
 
 ### 方法2: ダウンロードしてローカルで使う
 
-[最新リリース](https://github.com/TheComfyProject/PeerCord/releases/latest)から `PeerCord.html` をダウンロードし、モダンブラウザで開いてください。他の参加者と接続するにはインターネット接続が引き続き必要です。
+[最新リリース](https://github.com/TheComfyProject/ComfyCord/releases/latest)から `ComfyCord.html` をダウンロードし、モダンブラウザで開いてください。他の参加者と接続するにはインターネット接続が引き続き必要です。
 
 ## 仕組みとプライバシー
 
-PeerCordはPeerJS経由のWebRTCを使います。接続のセットアップは公開PeerJSシグナリングサービスを通り、メッセージ自体はP2Pで流れ、部屋のホストを中継します。そのため**ホストは部屋の全メッセージを見ることができます**。エンドツーエンド暗号化ではありません。WebRTC接続ではIPアドレスが他の参加者に見えます。ホストが離脱すると部屋は終了します。
+ComfyCordはPeerJS経由のWebRTCを使います。接続のセットアップは公開PeerJSシグナリングサービスを通り、メッセージ自体はP2Pで流れ、部屋のホストを中継します。そのため**ホストは部屋の全メッセージを見ることができます**。エンドツーエンド暗号化ではありません。WebRTC接続ではIPアドレスが他の参加者に見えます。ホストが離脱すると部屋は終了します。
 
 部屋のパスワードが平文で送られることはありません。参加はチャレンジ応答で確認します。ホストとゲストは永続的な署名鍵を持ち、保存した部屋のホストのフィンガープリントは次回訪問時に確認されるので、同じ部屋コードを使う別のホストは検出されます。部屋への初回訪問では、渡されたコードとリンクを信頼する必要があります。
 
@@ -70,6 +70,7 @@ PeerCordはPeerJS経由のWebRTCを使います。接続のセットアップは
 - 表示名は一意ではありません。誰でも同じ名前を使えます
 - 弱い部屋パスワードは、捕捉されたチャレンジからオフラインで推測される可能性があります。非公開の部屋には強いものを使ってください
 - 添付は小さく（最大4ファイル、各512 KB）、ビデオや画面共有はありません
+- 実機2台での利用は作者によるエンドツーエンド検証が済んでいません。接続できるかどうかは双方のネットワークと公開PeerJSシグナリングサービスに依存します
 
 ## ライセンス
 
@@ -77,4 +78,4 @@ MIT。[LICENSE](LICENSE)をご覧ください。同梱のサードパーティ�
 
 ## 免責事項
 
-PeerCordは独立したプロジェクトであり、Discord Inc.とは関係ありません。
+ComfyCordは独立したプロジェクトであり、Discord Inc.とは関係ありません。
